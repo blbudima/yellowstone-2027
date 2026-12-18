@@ -85,7 +85,7 @@
     r.drive1 = inD ? inD.min : null; r.drive2 = outD ? outD.min : null;
     r.miles = inD && outD ? inD.miles + outD.miles : null;
     r.driveTotal = r.drive1 != null && r.drive2 != null ? r.drive1 + r.drive2 : null;
-    r.gas = r.miles ? (r.miles / (car.pick.mpg || 27)) * D.gas.price : null;
+    r.gas = combo.gas != null ? combo.gas : r.miles ? (r.miles / (car.pick.mpg || 27)) * D.gas.price : null;
     // last day: when we leave the last stay
     const shuttle = car.pick.shuttleMin || 0;
     let leave = Infinity;

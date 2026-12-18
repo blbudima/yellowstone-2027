@@ -41,7 +41,7 @@ One JSON object. The page computes every total, ranking and time from it, so a r
 | `airports` | Home airports, plus trip airports with map position, `toFirst` (drive to the first stay) and `fromBase` (last-day drive), each `{min, miles, via}` |
 | `flights` | Every one-way fare seen: `date` (equal to `outDate` or `homeDate`), `from`, `to`, `airline`, `dep`/`arr` (24-hour `HH:MM`), `stops`, `fare`, `fareName`, `carryOn`, `fits` (`true` fits our time rules, `false` doesn't and needs a `why`, `null` not confirmed), optional `leaveBy` (when we'd leave the last stay for it), `note`, `flags` (red warnings), `link` |
 | `cars` | Keyed by route (`IN-OUT`): the free-cancellation pick (`price`, `shuttleMin`, `mpg`, `flags`...), other sources, 7-seat and full-size lines, prepaid deals, links. `partial: true` keeps a plan out of the ranking |
-| `combos` | Every arrival/departure pair to show. `connections: true` marks a plan that can only be done with 1-stops; it's shown for comparison and never ranked |
+| `combos` | Every arrival/departure pair to show. `connections: true` marks a plan that can only be done with 1-stops; it's shown for comparison and never ranked. Optional `gas` sets that plan's gas estimate in dollars, to match the research doc when it averages several states |
 | `stays`, `lodgingTotal` | The booked stays (no confirmation numbers or payment details) and their total |
 | `places`, `days`, `routes` | Map pins, the day plan, and the lines drawn on the map |
 | `rules`, `costNotes`, `fareRules`, `roads`, `notChecked`, `sources` | The text on the Rules and notes tab |
