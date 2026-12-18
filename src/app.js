@@ -217,8 +217,13 @@
     h += "<h4>Timing</h4><p class=\"small\">";
     h += r.firstAt != null ? "Day one: the last of us lands at " + clock(r.lastLand) + ", and we'd reach " + esc(D.firstStop) + " about " + clock(r.firstAt) + ". " : "Day one: arrival time not known yet. ";
     h += "Last day: leave " + esc(D.base.name) + " by " + clock(r.leave) + ". Airport driving is " + hm(r.driveTotal) + (r.miles ? " (" + r.miles + " miles), and gas for those two days is about " + money(r.gas) + "." : ".") + "</p>";
-    if (A[r.a].toFirst) h += '<p class="small muted">Day one goes ' + esc(A[r.a].toFirst.via) + ".</p>";
-    if (A[r.b].fromBase) h += '<p class="small muted">The last day goes ' + esc(A[r.b].fromBase.via) + ".</p>";
+    const lk = (D.routes && D.routes.links) || {};
+    const gm = (u) => (u ? ' <a href="' + esc(u) + '" target="_blank" rel="noopener">See it on Google Maps</a>' : "");
+    h += "<h4>Roads</h4>";
+    if (A[r.a].toFirst) h += '<p class="small">Day one goes ' + esc(A[r.a].toFirst.via) + "." + gm(lk.in && lk.in[r.a]) + "</p>";
+    if (lk.middleVia) h += '<p class="small">In between, ' + esc(lk.middleVia) + "." + gm(lk.middle) + "</p>";
+    if (A[r.b].fromBase) h += '<p class="small">The last day goes ' + esc(A[r.b].fromBase.via) + "." + gm(lk.out && lk.out[r.b]) + "</p>";
+    if (lk.note) h += '<p class="small muted">' + esc(lk.note) + "</p>";
     return h;
   }
 
