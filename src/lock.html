@@ -86,14 +86,21 @@ label.pw{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
     var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(BOX.iv), additionalData: new TextEncoder().encode("ys27:v1:" + BOX.purpose) }, key, b64(BOX.ct));
     return new TextDecoder().decode(pt);
   }
-  function show(html){ document.open(); document.write(html); document.close(); }
+  // Swap in the trip page only after this page has finished loading. Writing
+  // while the parser is still running mixes the two pages together.
+  function show(html){
+    function swap(){ document.open(); document.write(html); document.close(); }
+    if (document.readyState === "complete") setTimeout(swap, 0);
+    else window.addEventListener("load", function(){ setTimeout(swap, 0); }, { once: true });
+  }
   // a key remembered from an earlier visit
   (async function(){
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (!saved) { $("pw").focus(); return; }
+    document.documentElement.style.visibility = "hidden";
     try { show(await open(b64(saved))); }
-    catch (e) { try { localStorage.removeItem(KEY); } catch (x) {} $("pw").focus(); }
+    catch (e) { document.documentElement.style.visibility = ""; try { localStorage.removeItem(KEY); } catch (x) {} $("pw").focus(); }
   })();
   $("show").addEventListener("click", function(){
     var on = $("pw").type === "password"; $("pw").type = on ? "text" : "password";
