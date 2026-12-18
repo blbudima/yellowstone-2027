@@ -1,0 +1,9 @@
+{
+  "salt": "719b363c997175716fc6fd63b6d91e3e",
+  "kdf": {
+    "alg": "argon2id",
+    "memoryKiB": 65536,
+    "iterations": 3,
+    "parallelism": 1
+  }
+}

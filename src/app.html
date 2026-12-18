@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#24503a">
+<title>Trip</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<div class="app">
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Map of the trip"></div>
+    <div class="basemap" id="basemap" role="group" aria-label="Map style"><button data-base="topo" aria-pressed="true">Topo</button><button data-base="sat" aria-pressed="false">Satellite</button></div>
+    <div class="legend" aria-hidden="true">
+      <div class="k" style="color:var(--ink);font-weight:600" id="legend-plan"></div>
+      <div class="k"><i class="plan"></i>Day one, airport to the first stay</div>
+      <div class="k"><i></i>Last day, back to the airport</div>
+      <div class="k"><i class="mid"></i>Our route through the parks</div>
+    </div>
+  </div>
+  <div class="panel">
+    <header class="top">
+      <div class="top-row">
+        <div><h1 id="t-title"></h1><div class="when" id="t-when"></div></div>
+        <button class="lockbtn maptoggle" id="maptoggle">Hide map</button>
+        <button class="lockbtn" id="lock" title="Forget the password on this device">Lock</button>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" data-tab="plans" aria-selected="true">Plans</button>
+        <button class="tab" role="tab" data-tab="flights" aria-selected="false">Flights</button>
+        <button class="tab" role="tab" data-tab="cars" aria-selected="false">Car</button>
+        <button class="tab" role="tab" data-tab="stays" aria-selected="false">Stays</button>
+        <button class="tab" role="tab" data-tab="days" aria-selected="false">Days</button>
+        <button class="tab" role="tab" data-tab="rules" aria-selected="false">Rules and notes</button>
+      </nav>
+    </header>
+    <div class="scroll">
+      <section class="view" id="v-plans" role="tabpanel"></section>
+      <section class="view" id="v-flights" role="tabpanel" hidden></section>
+      <section class="view" id="v-cars" role="tabpanel" hidden></section>
+      <section class="view" id="v-stays" role="tabpanel" hidden></section>
+      <section class="view" id="v-days" role="tabpanel" hidden></section>
+      <section class="view" id="v-rules" role="tabpanel" hidden></section>
+    </div>
+  </div>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script>window.TRIP=/*APP_DATA*/;</script>
+<script>/*APP_JS*/</script>
+</body>
+</html>

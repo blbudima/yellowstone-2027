@@ -1,0 +1,7 @@
+node_modules/
+# never commit an unlocked copy of the page or the data
+*.plain.html
+trip.json
+preview*.html
+.impeccable/review/
+.impeccable/live/

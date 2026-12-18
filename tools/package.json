@@ -1,0 +1,9 @@
+{
+  "name": "yellowstone-2027-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds and locks the trip site. See README.md.",
+  "dependencies": {
+    "hash-wasm": "4.13.0"
+  }
+}
